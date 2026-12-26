@@ -1,639 +1,245 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Franz — BIM Consultant. Structural and MEP coordination for Nordic construction projects. Helsinki, Finland.">
-<title>Franz — BIM Consultant</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Made by Franz</title>
+<meta name="claude:search" content="Personal website for a builder who writes code. Visitors change the span and pitch of a timber house frame and slide it from line drawing to built timber, then read about services, free building calculators and work history. Warm grey with timber tones and dark red.">
+<meta name="description" content="Made by Franz. Builder who writes code: timber construction, BIM coordination and building tools. Raseborg, Finland.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%23262420'/%3E%3Cpath d='M7 23 20 10l13 13M7 31h26' fill='none' stroke='%23e2ad68' stroke-width='5'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
-
-:root{
-  --black:#09090a;
-  --white:#f4f1ec;
-  --dim:rgba(244,241,236,0.45);
-  --faint:rgba(244,241,236,0.12);
-  --rule:rgba(244,241,236,0.07);
-  --rule-hover:rgba(244,241,236,0.18);
-}
-
-html{scroll-behavior:smooth}
-
-body{
-  background:var(--black);
-  color:var(--white);
-  font-family:'DM Mono','Courier New',monospace;
-  font-weight:300;
-  -webkit-font-smoothing:antialiased;
-  overflow-x:hidden;
-}
-
-/* ─── NAV ─────────────────────────────── */
-nav{
-  position:fixed;
-  top:0;left:0;right:0;
-  z-index:100;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  padding:18px 48px;
-  border-bottom:1px solid var(--rule);
-  background:var(--black);
-}
-
-.nav-brand{
-  display:flex;
-  align-items:center;
-  gap:11px;
-  font-size:11px;
-  letter-spacing:0.28em;
-  text-transform:uppercase;
-  color:var(--white);
-  text-decoration:none;
-}
-
-.cross-sm{width:15px;height:15px;display:block;flex-shrink:0}
-
-.nav-links{
-  display:flex;
-  gap:32px;
-  list-style:none;
-}
-
-.nav-links a{
-  font-size:10px;
-  letter-spacing:0.22em;
-  text-transform:uppercase;
-  color:var(--dim);
-  text-decoration:none;
-  transition:color 0.25s;
-}
-.nav-links a:hover{color:var(--white)}
-
-/* ─── HERO ────────────────────────────── */
-#hero{
-  min-height:100svh;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  text-align:center;
-  padding:100px 24px 60px;
-  position:relative;
-}
-
-.hero-cross{
-  margin-bottom:36px;
-  opacity:0;
-  animation:rise 1s cubic-bezier(.22,.61,.36,1) 0.15s forwards;
-}
-.hero-cross svg{width:60px;height:60px}
-
-h1.hero-name{
-  font-family:'Syne',sans-serif;
-  font-size:clamp(44px,7.5vw,82px);
-  font-weight:700;
-  letter-spacing:0.28em;
-  line-height:1;
-  color:var(--white);
-  opacity:0;
-  animation:rise 1s cubic-bezier(.22,.61,.36,1) 0.35s forwards;
-}
-
-.hero-role{
-  margin-top:22px;
-  font-size:11px;
-  letter-spacing:0.38em;
-  text-transform:uppercase;
-  color:var(--dim);
-  opacity:0;
-  animation:rise 1s cubic-bezier(.22,.61,.36,1) 0.55s forwards;
-}
-
-.hero-location{
-  margin-top:10px;
-  font-size:10px;
-  letter-spacing:0.22em;
-  color:rgba(244,241,236,0.22);
-  opacity:0;
-  animation:rise 1s cubic-bezier(.22,.61,.36,1) 0.72s forwards;
-}
-
-.scroll-cue{
-  position:absolute;
-  bottom:32px;
-  left:50%;
-  transform:translateX(-50%);
-  font-size:9px;
-  letter-spacing:0.3em;
-  text-transform:uppercase;
-  color:rgba(244,241,236,0.18);
-  opacity:0;
-  animation:rise 1s ease 1.2s forwards;
-}
-
-@keyframes rise{
-  from{opacity:0;transform:translateY(18px)}
-  to{opacity:1;transform:translateY(0)}
-}
-
-/* ─── SHARED SECTION STRUCTURE ─────── */
-.section-wrap{
-  width:100%;
-  border-top:1px solid var(--rule);
-  padding:96px 0;
-}
-
-.section-wrap.alt{background:#0d0d0d}
-
-.container{
-  max-width:1080px;
-  margin:0 auto;
-  padding:0 48px;
-}
-
-.section-eyebrow{
-  font-size:9px;
-  letter-spacing:0.35em;
-  text-transform:uppercase;
-  color:rgba(244,241,236,0.28);
-  display:block;
-  margin-bottom:52px;
-}
-
-/* ─── SERVICES ──────────────────────── */
-.services-layout{
-  display:grid;
-  grid-template-columns:220px 1fr;
-  gap:48px;
-  align-items:start;
-}
-
-.services-heading{
-  font-family:'Syne',sans-serif;
-  font-size:24px;
-  font-weight:700;
-  line-height:1.25;
-  color:var(--white);
-  position:sticky;
-  top:80px;
-}
-
-.services-grid{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:1px;
-  background:var(--rule);
-}
-
-.service-card{
-  background:var(--black);
-  padding:28px 24px;
-  transition:background 0.2s;
-}
-.section-wrap.alt .service-card{background:#0d0d0d}
-.service-card:hover{background:rgba(244,241,236,0.025)}
-
-.svc-num{
-  font-size:9px;
-  letter-spacing:0.22em;
-  color:rgba(244,241,236,0.22);
-  display:block;
-  margin-bottom:12px;
-}
-
-.svc-title{
-  font-size:12px;
-  font-weight:400;
-  letter-spacing:0.08em;
-  color:var(--white);
-  margin-bottom:10px;
-  display:block;
-}
-
-.svc-desc{
-  font-size:11px;
-  line-height:1.65;
-  color:var(--dim);
-}
-
-.tool-links{
-  display:flex;
-  gap:18px;
-  margin-top:16px;
-  font-size:10px;
-  letter-spacing:0.14em;
-  text-transform:uppercase;
-}
-.tool-links a{
-  color:var(--white);
-  text-decoration:none;
-  border-bottom:1px solid var(--faint);
-  padding-bottom:2px;
-  transition:border-color 0.2s;
-}
-.tool-links a:hover{border-color:var(--white)}
-.tool-links a.src{color:var(--dim)}
-
-/* ─── STATS ─────────────────────────── */
-.stats-row{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:1px;
-  background:var(--rule);
-}
-
-.stat-cell{
-  background:#0d0d0d;
-  padding:52px 36px;
-  text-align:center;
-}
-
-.stat-big{
-  font-family:'Syne',sans-serif;
-  font-size:clamp(52px,7vw,84px);
-  font-weight:800;
-  color:var(--white);
-  letter-spacing:-0.02em;
-  line-height:1;
-  display:block;
-  margin-bottom:14px;
-}
-
-.stat-label{
-  font-size:10px;
-  letter-spacing:0.25em;
-  text-transform:uppercase;
-  color:var(--dim);
-  line-height:1.7;
-}
-
-/* ─── APPROACH ──────────────────────── */
-.approach-layout{
-  display:grid;
-  grid-template-columns:220px 1fr;
-  gap:48px;
-  align-items:start;
-}
-
-.approach-label{
-  font-family:'Syne',sans-serif;
-  font-size:20px;
-  font-weight:700;
-  line-height:1.3;
-  color:var(--white);
-  position:sticky;
-  top:80px;
-}
-
-.approach-text{
-  font-size:15px;
-  line-height:1.85;
-  color:rgba(244,241,236,0.65);
-  max-width:580px;
-}
-
-.approach-text strong{
-  color:var(--white);
-  font-weight:400;
-}
-
-.approach-list{
-  margin-top:36px;
-  display:flex;
-  flex-direction:column;
-  gap:1px;
-  background:var(--rule);
-}
-
-.approach-item{
-  background:var(--black);
-  padding:18px 20px;
-  display:grid;
-  grid-template-columns:20px 1fr;
-  gap:16px;
-  align-items:start;
-  font-size:12px;
-  color:rgba(244,241,236,0.6);
-  line-height:1.55;
-}
-
-.approach-item span{color:rgba(244,241,236,0.22);font-size:9px;letter-spacing:0.15em;padding-top:2px}
-.approach-item strong{color:var(--white);font-weight:400}
-
-/* ─── CONTACT ───────────────────────── */
-#contact{
-  text-align:center;
-  padding:120px 48px;
-  border-top:1px solid var(--rule);
-}
-
-.contact-pre{
-  font-size:9px;
-  letter-spacing:0.35em;
-  text-transform:uppercase;
-  color:rgba(244,241,236,0.22);
-  margin-bottom:28px;
-  display:block;
-}
-
-h2.contact-heading{
-  font-family:'Syne',sans-serif;
-  font-size:clamp(36px,6vw,72px);
-  font-weight:800;
-  letter-spacing:0.12em;
-  line-height:1;
-  margin-bottom:52px;
-  color:var(--white);
-}
-
-.contact-email{
-  display:inline-block;
-  font-size:14px;
-  letter-spacing:0.18em;
-  color:var(--dim);
-  text-decoration:none;
-  padding-bottom:5px;
-  border-bottom:1px solid var(--faint);
-  transition:color 0.25s,border-color 0.25s;
-}
-.contact-email:hover{color:var(--white);border-color:var(--rule-hover)}
-
-.contact-meta{
-  margin-top:20px;
-  font-size:10px;
-  letter-spacing:0.18em;
-  color:rgba(244,241,236,0.2);
-}
-
-.contact-meta span{
-  margin:0 10px;
-}
-
-/* ─── FOOTER ─────────────────────────── */
-footer{
-  border-top:1px solid var(--rule);
-  padding:22px 48px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-}
-
-.footer-text{
-  font-size:9px;
-  letter-spacing:0.2em;
-  text-transform:uppercase;
-  color:rgba(244,241,236,0.18);
-}
-
-.footer-cross svg{width:13px;height:13px;opacity:0.18}
-
-/* ─── REVEAL ANIMATION ──────────────── */
-.reveal{
-  opacity:0;
-  transform:translateY(20px);
-  transition:opacity 0.75s ease, transform 0.75s ease;
-}
-.reveal.visible{opacity:1;transform:translateY(0)}
-
-/* ─── MOBILE ─────────────────────────── */
-@media(max-width:720px){
-  nav{padding:15px 20px}
-  .nav-links{display:none}
-  .container{padding:0 20px}
-  .section-wrap{padding:64px 0}
-  .services-layout{grid-template-columns:1fr;gap:28px}
-  .services-heading{position:static}
-  .services-grid{grid-template-columns:1fr}
-  .stats-row{grid-template-columns:1fr}
-  .approach-layout{grid-template-columns:1fr;gap:20px}
-  .approach-label{position:static}
-  #contact{padding:80px 20px}
-  footer{flex-direction:column;gap:14px;text-align:center;padding:20px}
-}
+/* --t1..3 are timber faces: top, long side, end. */
+:root{color-scheme:light;--bg:#d9d4cb;--ink:#262420;--mut:#57524a;--line:#b3aca0;--fld:#262420;--fink:#eee9e0;--fmut:#bbb4a8;--fline:#4b473f;--acc:#8a2a1d;--t1:#f0c68c;--t2:#dca45f;--t3:#b67c3d;--ln:#262420;--slab:#aaa398;--disp:"Familjen Grotesk",system-ui,sans-serif;--text:"Familjen Grotesk",system-ui,sans-serif;--dw:600}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--text);overflow-x:clip;}
+h1,h2,h3{font-family:var(--disp);font-weight:var(--dw);line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.4vw,52px);letter-spacing:-.015em}
+h3{font-size:22px}
+p{margin:0}a{color:inherit;text-underline-offset:4px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.band{padding:clamp(48px,7vw,96px) max(5vw,18px)}
+.in{max-width:1240px;margin:0 auto}
+.fld{background:var(--fld);color:var(--fink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 
-<!-- NAV ─────────────────────────────── -->
-<nav>
-  <a href="#hero" class="nav-brand">
-    <svg class="cross-sm" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <polygon points="26,2 50,30 74,2 70,30 98,26 70,50 98,74 70,70 74,98 50,70 26,98 30,70 2,74 30,50 2,26 30,30" fill="#f4f1ec"/>
-    </svg>
-    Franz
-  </a>
-  <ul class="nav-links">
-    <li><a href="#services">Services</a></li>
-    <li><a href="#tools">Tools</a></li>
-    <li><a href="#background">Background</a></li>
-    <li><a href="#approach">Approach</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
-</nav>
+<style>
+.top{display:flex;align-items:center;gap:8px 26px;flex-wrap:wrap;padding:16px max(5vw,18px)}
+.logo{display:flex;align-items:center;gap:12px;font:var(--dw) 20px/1 var(--disp);text-decoration:none;min-height:44px}
+.logo svg,.foot svg{width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:5}
+.logo .u{stroke:var(--acc)}
+.top nav{margin-left:auto;display:flex;gap:4px 22px;flex-wrap:wrap}
+.top nav a{text-decoration:none;min-height:44px;display:flex;align-items:center;font-size:16px}
+.top nav a:hover{text-decoration:underline}
+@media(max-width:640px){.top nav{margin:0;width:100%;gap:0 18px}}
+</style>
+<header class="top">
+  <a class="logo" href="#top"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 23 20 7l16 16"/><path class="u" d="M4 33h32"/></svg>Made by Franz</a>
+  <nav aria-label="Sections"><a href="#work">What I do</a><a href="#tools">Tools</a><a href="#path">Path</a><a href="#contact">Contact</a></nav>
+</header>
 
-<!-- HERO ─────────────────────────────── -->
-<section id="hero">
-  <div class="hero-cross" aria-hidden="true">
-    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-      <polygon points="26,2 50,30 74,2 70,30 98,26 70,50 98,74 70,70 74,98 50,70 26,98 30,70 2,74 30,50 2,26 30,30" fill="#f4f1ec"/>
-    </svg>
-  </div>
-  <h1 class="hero-name">FRANZ</h1>
-  <p class="hero-role">BIM Consultant &nbsp;&middot;&nbsp; Structural &amp; MEP</p>
-  <p class="hero-location">Helsinki &nbsp;&middot;&nbsp; Finland &nbsp;&middot;&nbsp; Nordic</p>
-  <span class="scroll-cue" aria-hidden="true">↓</span>
-</section>
-
-<!-- SERVICES ─────────────────────────── -->
-<div class="section-wrap" id="services">
-  <div class="container">
-    <span class="section-eyebrow reveal">01 &nbsp;/&nbsp; Services</span>
-    <div class="services-layout">
-      <h2 class="services-heading reveal">What I&nbsp;deliver</h2>
-      <div class="services-grid reveal">
-        <div class="service-card">
-          <span class="svc-num">01</span>
-          <span class="svc-title">Clash Detection &amp; Reporting</span>
-          <p class="svc-desc">Multi-discipline IFC coordination across architectural, structural, and MEP models. Navisworks clash analysis with prioritised resolution reports your project managers can act on.</p>
-        </div>
-        <div class="service-card">
-          <span class="svc-num">02</span>
-          <span class="svc-title">BIM Coordination</span>
-          <p class="svc-desc">Cross-discipline model review, issue tracking, and design team coordination. Clashes assessed for site impact — not just geometry — before they reach the build phase.</p>
-        </div>
-        <div class="service-card">
-          <span class="svc-num">03</span>
-          <span class="svc-title">IFC Model Audit</span>
-          <p class="svc-desc">Building permit IFC compliance review per Finland's Building Act 2025. Solibri model quality checks with documented findings and corrective actions.</p>
-        </div>
-        <div class="service-card">
-          <span class="svc-num">04</span>
-          <span class="svc-title">BIM Execution Plans</span>
-          <p class="svc-desc">Project BEP documentation aligned to YTV2012 and ISO 19650. LOD definition, software matrix, responsibility matrix, and information delivery milestones.</p>
-        </div>
-        <div class="service-card">
-          <span class="svc-num">05</span>
-          <span class="svc-title">Subcontract Capacity</span>
-          <p class="svc-desc">Available as a named BIM specialist on consultant or contractor frameworks. Structural and MEP depth that architecture-background coordinators typically cannot provide.</p>
-        </div>
-        <div class="service-card">
-          <span class="svc-num">06</span>
-          <span class="svc-title">Renovation &amp; Retrofit</span>
-          <p class="svc-desc">BIM implementation for linjasaneeraus and retrofit projects. As-built survey integration with digital model workflows for taloyhtiö and developer clients.</p>
-        </div>
-      </div>
+<style>
+.hero{padding:clamp(8px,2vw,28px) max(5vw,18px) clamp(32px,4vw,56px)}
+.hero .in{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:20px 48px;align-items:end}
+.hero h1{font-size:clamp(46px,6vw,74px);letter-spacing:-.02em}
+.say{display:grid;gap:18px;align-self:center}
+.say .r{font:var(--dw) 24px/1.2 var(--disp)}
+.say p:not(.r){color:var(--mut)}
+.go{display:flex;flex-wrap:wrap;gap:10px}
+.go a{min-height:48px;padding:0 20px;display:inline-flex;align-items:center;text-decoration:none;font-weight:600;border:2px solid var(--ink)}
+.go a:first-child{background:var(--ink);color:var(--bg)}
+.go a:hover{background:var(--acc);border-color:var(--acc);color:#fff}
+#house{display:block;width:100%;height:auto;touch-action:pan-y;cursor:ew-resize}
+#house polygon{stroke-linejoin:round}
+.dr polygon{fill:var(--bg);stroke:var(--ln);stroke-width:1.1}
+.bu polygon{stroke:color-mix(in srgb,var(--ink) 70%,var(--t3));stroke-width:.7}
+.cut line{stroke:var(--acc);stroke-width:3}.cut circle{fill:var(--acc)}.cut path{fill:none;stroke:#fff;stroke-width:2.5}
+.ctl{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.5fr);gap:14px 32px;border-top:2px solid var(--ink);padding-top:18px}
+.ctl label{display:grid;font-weight:600;font-size:16px}
+.ctl label span{display:flex;justify-content:space-between;gap:8px}
+.ctl output{font-variant-numeric:tabular-nums}
+.ctl input{width:100%;height:44px;margin:0;accent-color:var(--acc);cursor:pointer}
+.ctl .res{font-size:15px;color:var(--mut)}
+.ctl .res b{display:block;color:var(--ink);font:var(--dw) 22px/1.25 var(--disp);font-variant-numeric:tabular-nums}
+.rest{display:grid;gap:18px}
+@media(max-width:820px){.hero .in{grid-template-columns:minmax(0,1fr)}.ctl{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:460px){.ctl{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main id="top">
+<section class="hero"><div class="in">
+  <div class="say">
+    <h1>Made by Franz</h1>
+    <div class="rest">
+      <p class="r">Builder who writes code</p>
+      <p>I build timber houses, coordinate the models behind them, and write the tools I was missing on site.</p>
+      <div class="go"><a href="#tools">Try the tools</a><a href="#contact">Get in touch</a></div>
     </div>
   </div>
-</div>
-
-<!-- TOOLS ────────────────────────────── -->
-<div class="section-wrap" id="tools">
-  <div class="container">
-    <span class="section-eyebrow reveal">02 &nbsp;/&nbsp; Tools</span>
-    <div class="services-layout">
-      <h2 class="services-heading reveal">Calculators I&nbsp;built</h2>
-      <div class="services-grid reveal">
-        <div class="service-card">
-          <span class="svc-num">01</span>
-          <span class="svc-title">Ristikko &middot; Truss &amp; Rafter Analysis</span>
-          <p class="svc-desc">2D timber truss and rafter analysis with a direct-stiffness solver. Ten truss types, snow and wind load combinations, Eurocode 5 member checks and a printable calculation report.</p>
-          <div class="tool-links"><a href="https://madebyfranz.github.io/Ristikko/">Open tool →</a><a class="src" href="https://github.com/MadeByFranz/Ristikko">Source</a></div>
-        </div>
-        <div class="service-card">
-          <span class="svc-num">02</span>
-          <span class="svc-title">Stair Designer</span>
-          <p class="svc-desc">Quarter-turn timber stair with winders. Live plan, elevation and 3D, Finnish rules check (YMa 1007/2017), and export of A3 drawings, 1:1 templates, DXF and cut list.</p>
-          <div class="tool-links"><a href="https://madebyfranz.github.io/stair-designer/">Open tool →</a><a class="src" href="https://github.com/MadeByFranz/stair-designer">Source</a></div>
-        </div>
-        <div class="service-card">
-          <span class="svc-num">03</span>
-          <span class="svc-title">L-Stair Designer</span>
-          <p class="svc-desc">Quarter-turn stair with a square landing. Plan and elevation drawings, 3D model, Finnish rules check and cut list from a few opening dimensions.</p>
-          <div class="tool-links"><a href="https://madebyfranz.github.io/l-stair-designer/">Open tool →</a><a class="src" href="https://github.com/MadeByFranz/l-stair-designer">Source</a></div>
-        </div>
-        <div class="service-card">
-          <span class="svc-num">04</span>
-          <span class="svc-title">BlockCalc &middot; Masonry &amp; Footings</span>
-          <p class="svc-desc">Lightweight-block (valuharkko) calculator: blocks, fill concrete, rebar, per-course cut lists, stepped foundations and footings. FI / SV / EN, shareable project links.</p>
-          <div class="tool-links"><a href="https://madebyfranz.github.io/blockcalc/">Open tool →</a><a class="src" href="https://github.com/MadeByFranz/blockcalc">Source</a></div>
-        </div>
-        <div class="service-card">
-          <span class="svc-num">05</span>
-          <span class="svc-title">Rafter Load Visualiser</span>
-          <p class="svc-desc">Interactive rafter load calculator with live force paths and Eurocode 5 checks for shed and gable roofs.</p>
-          <div class="tool-links"><a href="https://madebyfranz.github.io/rafter-load-visualiser/">Open tool →</a><a class="src" href="https://github.com/MadeByFranz/rafter-load-visualiser">Source</a></div>
-        </div>
-        <div class="service-card">
-          <span class="svc-num">06</span>
-          <span class="svc-title">Panelr &middot; Stagger Layouts</span>
-          <p class="svc-desc">Free stagger layout generator for flooring, tiles, bricks and panels.</p>
-          <div class="tool-links"><a href="https://panelr.io/">Open tool →</a><a class="src" href="https://github.com/MadeByFranz/PanelrFree">Source</a></div>
-        </div>
-      </div>
-    </div>
+  <svg id="house" viewBox="0 0 860 560" role="img" aria-label="Timber house frame, shown half as a line drawing and half as built timber"></svg>
+  <div class="ctl">
+    <label for="cut"><span>Drawing to built</span><input id="cut" type="range" min="0" max="100" value="46"></label>
+    <label for="span"><span>Span <output id="so" for="span"></output></span><input id="span" type="range" min="4.8" max="8.4" step="0.3" value="6.6"></label>
+    <label for="pitch"><span>Pitch <output id="po" for="pitch"></output></span><input id="pitch" type="range" min="14" max="45" step="1" value="30"></label>
+    <p class="res"><b id="res"></b>Geometry only. For the strength check, use <a href="https://madebyfranz.github.io/Ristikko/">Ristikko</a>.</p>
   </div>
-</div>
+</div></section>
 
-<!-- BACKGROUND ─────────────────────── -->
-<div class="section-wrap alt" id="background">
-  <div class="container">
-    <span class="section-eyebrow reveal">03 &nbsp;/&nbsp; Background</span>
-    <div class="stats-row reveal">
-      <div class="stat-cell">
-        <span class="stat-big">15</span>
-        <span class="stat-label">Years in Nordic<br>construction</span>
-      </div>
-      <div class="stat-cell">
-        <span class="stat-big">3</span>
-        <span class="stat-label">Disciplines:<br>Structural &nbsp;&middot;&nbsp; MEP &nbsp;&middot;&nbsp; Carpentry</span>
-      </div>
-      <div class="stat-cell">
-        <span class="stat-big">FI+SE</span>
-        <span class="stat-label">Finland and Sweden<br>market experience</span>
-      </div>
-    </div>
+<style>
+.two{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:28px 48px}
+.do{display:grid;gap:0}
+.do article{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr);gap:8px 28px;padding:26px 0;border-top:1px solid var(--fline)}
+.do article:last-child{border-bottom:1px solid var(--fline)}
+.do h3{font-size:clamp(26px,2.6vw,34px)}
+.do ul{margin:14px 0 0;padding:0;list-style:none;color:var(--fmut);display:grid;gap:6px}
+.two .n{color:var(--fmut);margin-top:16px}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.do article{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band fld" id="work"><div class="in two">
+  <div><h2>What I do</h2><p class="n">Available for roles and for project work, by day rate.</p></div>
+  <div class="do">
+    <article><h3>Build</h3><div><p>Timber and prefab houses from foundation to handover, as contractor and project manager with a small team.</p><ul><li>Timber framing, roofs and modular installs</li><li>Renovation, structural repairs and protected old buildings</li><li>Scheduling, quality and handover documents</li></ul></div></article>
+    <article><h3>Coordinate</h3><div><p>I check drawings and models against each other, and judge each clash by what it means on site: the load path, the system and the cost of leaving it.</p><ul><li>Clash detection and reports in Navisworks and Solibri</li><li>BIM coordination across architecture, structure and MEP</li><li>IFC model audits and BIM execution plans</li><li>Extra BIM capacity for consultants and contractors</li></ul></div></article>
+    <article><h3>Automate</h3><div><p>Calculators, machine code and control logic for work that people still do by hand.</p><ul><li>Web tools for structure, stairs, masonry and layouts</li><li>CAD/CAM and post processors for 5-axis CNC</li><li>PLC and robot programming</li></ul></div></article>
   </div>
-</div>
+</div></section>
 
-<!-- APPROACH ─────────────────────────── -->
-<div class="section-wrap" id="approach">
-  <div class="container">
-    <span class="section-eyebrow reveal">04 &nbsp;/&nbsp; Approach</span>
-    <div class="approach-layout">
-      <h2 class="approach-label reveal">Why the combination matters</h2>
-      <div class="reveal">
-        <p class="approach-text">
-          Most BIM coordinators come from architecture. They can flag a clash — two objects overlapping in a model — but they cannot tell you whether it matters, or what correcting it involves on site.<br><br>
-          <strong>I come from the site.</strong> With a background spanning carpentry, structural engineering, and MEP electrical work, I assess what a clash means in construction reality: whether the structural member can be modified, what the load path consequence is, and what the fix will cost if left until the build phase. That chain of reasoning is what a project manager actually needs from a coordination report.
-        </p>
-        <div class="approach-list">
-          <div class="approach-item">
-            <span>→</span>
-            <div><strong>Structural depth.</strong> Load path implications assessed for every structural clash — not just geometry.</div>
-          </div>
-          <div class="approach-item">
-            <span>→</span>
-            <div><strong>MEP knowledge.</strong> Duct, pipe, and conduit conflicts resolved with understanding of system constraints — not just clearance rules.</div>
-          </div>
-          <div class="approach-item">
-            <span>→</span>
-            <div><strong>Site-built.</strong> 15 years on Nordic construction sites. What "fix it on site" actually costs is not an abstraction.</div>
-          </div>
-          <div class="approach-item">
-            <span>→</span>
-            <div><strong>Regulatory current.</strong> Finland's Building Act 2025 requires IFC permit submissions. Independent consultants who understand both the model and the regulation are in short supply.</div>
-          </div>
-          <div class="approach-item">
-            <span>→</span>
-            <div><strong>Nordic and bilingual.</strong> Operating across Helsinki, Espoo, Vantaa, Turku, and Raseborg. Working Finnish and Swedish alongside English.</div>
-          </div>
-        </div>
-      </div>
-    </div>
+<style>
+.tg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 28px;margin-top:40px}
+.tg article{display:flex;flex-direction:column;gap:10px;border-top:2px solid var(--ink);padding-top:14px}
+.tg article:first-child{grid-column:span 2}
+.tg svg{width:100%;height:120px;fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round}
+.tg svg .a{stroke:var(--acc)}.tg svg .f{fill:var(--t2)}
+.tg p{color:var(--mut);font-size:16px}
+.tg .lk{margin-top:auto;display:flex;gap:18px}
+.tg .lk a{min-height:44px;display:inline-flex;align-items:center;font-weight:600}
+.tg .lk a+a{font-weight:400}
+@media(max-width:1000px){.tg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.tg{grid-template-columns:minmax(0,1fr)}.tg article:first-child{grid-column:auto}}
+</style>
+<section class="band" id="tools"><div class="in"><h2>Tools I built</h2><div class="tg" id="tg"></div></div></section>
+
+<style>
+.pt{margin:0;padding:0;list-style:none}
+.pt li{display:grid;grid-template-columns:minmax(0,8em) minmax(0,1fr);gap:4px 28px;padding:20px 0;border-top:1px solid var(--fline)}
+.pt li>b{font:var(--dw) 20px/1.3 var(--disp);white-space:nowrap}
+.pt p{color:var(--fmut)}
+@media(max-width:560px){.pt li{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band fld" id="path"><div class="in two">
+  <div><h2>From the site to the screen</h2><p class="n">15 years in Nordic construction, always with a machine or a model close by.</p></div>
+  <ul class="pt" id="pt"></ul>
+</div></section>
+
+<style>
+.ct{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px 48px;align-items:end}
+.ct h2{font-size:clamp(38px,6.4vw,84px)}
+.ct .l{display:grid}
+.ct .l a{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;padding:16px 0;border-top:2px solid var(--ink);text-decoration:none;font-weight:600;overflow-wrap:anywhere}
+.ct .l a:hover{color:var(--acc)}
+.ct .l p{border-top:2px solid var(--ink);padding-top:16px;color:var(--mut)}
+.foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:0 max(5vw,18px) 28px;font-size:15px;color:var(--mut)}
+@media(max-width:820px){.ct{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="contact"><div class="in ct">
+  <h2>Got something to build?</h2>
+  <div class="l">
+    <a href="mailto:franzsnickeri@gmail.com"><span>Email</span><span>franzsnickeri@gmail.com</span></a>
+    <a href="https://github.com/MadeByFranz"><span>GitHub</span><span>github.com/MadeByFranz</span></a>
+    <p>Raseborg, Finland, or remote. English, Swedish, Maltese and working Finnish. Y-tunnus on request.</p>
   </div>
-</div>
-
-<!-- CONTACT ─────────────────────────── -->
-<section id="contact">
-  <span class="contact-pre reveal">05 &nbsp;/&nbsp; Contact</span>
-  <h2 class="contact-heading reveal">Get in touch</h2>
-  <a href="mailto:franzsnickeri@gmail.com" class="contact-email reveal">franzsnickeri@gmail.com</a>
-  <p class="contact-meta reveal">
-    <span>Day rate on request</span>
-    <span>·</span>
-    <span>Helsinki / Remote</span>
-    <span>·</span>
-    <span>Y-tunnus available on request</span>
-  </p>
-</section>
-
-<!-- FOOTER ─────────────────────────── -->
-<footer>
-  <span class="footer-text">© Franz &nbsp;·&nbsp; BIM Consultant &nbsp;·&nbsp; Helsinki</span>
-  <span class="footer-cross" aria-hidden="true">
-    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-      <polygon points="26,2 50,30 74,2 70,30 98,26 70,50 98,74 70,70 74,98 50,70 26,98 30,70 2,74 30,50 2,26 30,30" fill="#f4f1ec"/>
-    </svg>
-  </span>
-  <span class="footer-text">Structural &nbsp;·&nbsp; MEP &nbsp;·&nbsp; Nordic</span>
-</footer>
+</div></section>
+</main>
+<footer class="foot"><span>© 2026 Made by Franz</span><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 23 20 7l16 16M4 33h32"/></svg></footer>
 
 <script>
-const io = new IntersectionObserver((entries) => {
-  entries.forEach(e => {
-    if(e.isIntersecting){
-      e.target.classList.add('visible');
-      io.unobserve(e.target);
-    }
-  });
-},{threshold:0.12});
-
-document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+{
+const $=i=>document.getElementById(i);
+/* Tools */
+const gh='https://github.com/MadeByFranz/',pg='https://madebyfranz.github.io/';
+const T=[
+['Ristikko','Timber truss and rafter analysis. Ten truss types, snow and wind combinations, Eurocode 5 member checks and a printable report.',pg+'Ristikko/',gh+'Ristikko','0 0 420 120','<path class="f" d="M10 98h400v9H10z"/><path d="M10 98 210 12l200 86M110 55v43M210 12v86M310 55v43M110 55l100 43 100-43"/><path class="a" d="M60 8v42m-7-9 7 9 7-9M360 8v42m-7-9 7 9 7-9"/>'],
+['Stair Designer','Quarter-turn timber stairs with winders. Finnish rules check, A3 drawings, 1:1 templates, DXF and cut list.',pg+'stair-designer/',gh+'stair-designer','0 0 200 120','<path class="f" d="M30 14h50v46H30z"/><path d="M30 60h50v54H30zM30 78h50M30 96h50M80 14h96v46H80zM104 14v46M128 14v46M152 14v46M80 60 30 34M80 60 56 14"/><path class="a" d="M55 108V60q0-23 23-23h88m-8-7 8 7-8 7"/>'],
+['L-Stair Designer','Quarter-turn stairs with a square landing. Plan, elevation, 3D model and cut list from a few opening sizes.',pg+'l-stair-designer/',gh+'l-stair-designer','0 0 200 120','<path class="f" d="M84 58h36v8H84z"/><path d="M14 112h18V94h18V76h18V58h52V44h18V30h18V16h30"/><path class="a" d="M14 84 68 30h52l36-28"/>'],
+['BlockCalc','Lightweight block walls and footings: blocks, fill concrete, rebar and cut lists per course. In Finnish, Swedish and English.',pg+'blockcalc/',gh+'blockcalc','0 0 200 120','<path class="f" d="M14 98h172v14H14z"/><path d="M26 14h148v84H26zM26 42h148M26 70h148M75 14v28M124 14v28M50 42v28M100 42v28M149 42v28M75 70v28M124 70v28"/><path class="a" d="M26 56h148M88 8v98"/>'],
+['Rafter Load Visualiser','See the force paths move as you change a shed or gable roof, with Eurocode 5 checks.',pg+'rafter-load-visualiser/',gh+'rafter-load-visualiser','0 0 200 120','<path class="f" d="m14 82 172-60v12L14 94z"/><path d="M36 88v26M164 42v72"/><path class="a" d="M50 14v44m-6-8 6 8 6-8M95 4v38m-6-8 6 8 6-8M140 0v26m-6-8 6 8 6-8"/>'],
+['Panelr','Stagger layouts for flooring, cladding, tiles and panels. Plan the pattern and the offcuts before you cut.','https://panelr.io/','','0 0 200 120','<path class="f" d="M74 36h74v22H74z"/><path d="M14 14h172v88H14zM14 36h172M14 58h172M14 80h172M98 14v22M74 36v22M148 36v22M50 58v22M124 58v22M98 80v22"/>'],
+['Drawbot Sender','Python sender that runs G-code from Fusion 360 on my pen plotter.','',gh+'drawbot-sender','0 0 200 120','<path class="f" d="M96 8h14v30l-7 12-7-12z"/><path d="M14 22h82M110 22h76M24 40v72h152V40"/><path class="a" d="M103 50c-50 0-60 48-24 48s22-34 54-34 30 34 8 34"/>']];
+$('tg').innerHTML=T.map(t=>`<article><svg viewBox="${t[4]}" aria-hidden="true">${t[5]}</svg><h3>${t[0]}</h3><p>${t[1]}</p><div class="lk">${t[2]?`<a href="${t[2]}">Open tool</a>`:''}${t[3]?`<a href="${t[3]}">Source</a>`:''}</div></article>`).join('');
+/* Path */
+const P=[
+['Now','BIM, engineering studies and tools','Civil engineering studies at Novia, BIM coordination and my own calculators.'],
+['Since 2020','Houses in Finland','Prefab and timber houses, leading teams of up to four people. Architect-designed villas, renovation and work on protected buildings.'],
+['2016 to 2019','Machines in Sweden','Freelance on a HOMAG 5-axis CNC, including a post processor of about 1,000 lines, and on a PLC-run pallet line with ABB robot arms.'],
+['From 2015','Carpenter and builder','Self-employed on site in Sweden: framing, carpentry and general contracting.'],
+['2010 to 2015','House modules, drawn and cut','3D design and CAD/CAM for prefab house modules in a Swedish carpentry workshop.']];
+$('pt').innerHTML=P.map(p=>`<li><b>${p[0]}</b><div><h3>${p[1]}</h3><p>${p[2]}</p></div></li>`).join('');
+/* House frame, metres. x along the wall, y across the span, z up. Camera sees x=L and y=0. */
+const L=6.048,H=2.6,B=.048,S=.198,R=.223,RB=.051,EV=.5,az=.62,el=.36;
+const ca=Math.cos(az),sa=Math.sin(az),ce=Math.cos(el),se=Math.sin(el);
+const V=[sa*ce,-ca*ce,se];
+let W,ox,oy,K=66;
+const pr=p=>[(ox+K*(p[0]*ca+p[1]*sa)).toFixed(1),(oy-K*(p[2]*ce+(p[1]*ca-p[0]*sa)*se)).toFixed(1)];
+const face=(q,n)=>n[0]*V[0]+n[1]*V[1]+n[2]*V[2]>1e-6?[q.map(pr).join(' '),n[2]>.3?1:n[0]>.5?3:2]:null;
+/* prism: convex outline in the y,z plane (counter-clockwise), extruded from x0 to x1 */
+const prism=(o,x0,x1)=>{const f=[];o.forEach((a,i)=>{const b=o[(i+1)%o.length],dy=b[0]-a[0],dz=b[1]-a[1],l=Math.hypot(dy,dz);f.push(face([[x0,...a],[x1,...a],[x1,...b],[x0,...b]],[0,dz/l,-dy/l]))});f.push(face(o.map(a=>[x1,...a]),[1,0,0]));return f.filter(Boolean)};
+const box=(x0,x1,y0,y1,z0,z1)=>prism([[y0,z0],[y1,z0],[y1,z1],[y0,z1]],x0,x1);
+const frame=pd=>{
+ const out=[],add=(m,c)=>m.forEach(f=>out.push([f[0],c||'t'+f[1]])),t=Math.tan(pd),v=R/Math.cos(pd),m=W/2;
+ const z0=H-.04/Math.cos(pd); /* rafter underside at the outer wall face */
+ const und=y=>z0+t*Math.min(y,W-y),N=Math.round((L-B)/.6),xs=Array.from({length:N+1},(_,i)=>i*.6);
+ const st=H-2*B; /* top of studs, under the double top plate */
+ const near=(a,b)=>[[a,und(a)],[b,und(b)],[b,und(b)+v],[a,und(a)+v]];
+ const plates=y=>{add(box(0,L,y,y+S,st,st+B));add(box(S,L-S,y,y+S,st+B,H))};
+ const gable=x=>{add(box(x,x+S,S,W-S,0,B));for(let y=W-S-.6;y>S+.1;y-=.6)add(prism([[y,B],[y+B,B],[y+B,st],[y,st]],x,x+S));add(box(x,x+S,S,W-S,st,st+B));add(box(x,x+S,0,W,st+B,H));
+  for(let y=W-S-.6;y>S+.1;y-=.6){const a=und(y),b=und(y+B);if(Math.min(a,b)>H+.05&&Math.abs(y+B/2-m)>.1)add(prism([[y,H],[y+B,H],[y+B,b],[y,a]],x,x+S))}
+  add(box(x,x+S,m-B,m+B,H,und(m)+v-.3))};
+ add(box(0,L,0,W,-.3,0),'s');
+ gable(0);
+ xs.forEach(x=>add(prism(near(W-0,W+EV),x,x+B)));
+ add(box(0,L,W-S,W,0,B));xs.forEach(x=>add(box(x,x+B,W-S,W,B,st)));plates(W-S);
+ const rf=x=>add(prism(near(m+RB/2,W),x,x+B)),rn=x=>add(prism(near(-EV,m-RB/2),x,x+B));
+ const rb=(a,b)=>add(box(a,b,m-RB/2,m+RB/2,und(m)+v-.3,und(m)+v));
+ xs.slice(0,-1).forEach(rf);rb(0,L);
+ /* near wall with one window opening: jack studs, sill, flat head plate, header on edge at the outside face */
+ const a=2.4+B,b=3.6,sl=.9,hd=2.1;
+ add(box(0,L,0,S,0,B));
+ xs.forEach(x=>{if(x>a&&x<b-.01){add(box(x,x+B,0,S,B,sl-B))}else add(box(x,x+B,0,S,B,st))});
+ add(box(a,a+B,0,S,B,hd));add(box(b-B,b,0,S,B,hd));
+ add(box(a+B,b-B,0,S,sl-B,sl));add(box(a,b,0,S,hd,hd+B));
+ add(box(3,3+B,B,S,hd+B,st));add(box(a,b,0,B,hd+B,hd+B+S));
+ if(st-hd-B-S>.02)add(box(3,3+B,0,B,hd+B+S,st));
+ plates(0);
+ xs.slice(0,-1).forEach(rn);
+ gable(L-S);
+ rf(xs[N]);add(box(L-.02,L,m-RB/2,m+RB/2,und(m)+v-.3,und(m)+v));rn(xs[N]);
+ return out};
+const svg=$('house');
+svg.innerHTML='<defs><clipPath id="cl"><rect id="cl1" y="0" height="560"/></clipPath><clipPath id="cr"><rect id="cr1" y="0" height="560"/></clipPath></defs><g class="dr" clip-path="url(#cl)"></g><g class="bu" clip-path="url(#cr)"></g><g class="cut"><line y1="0" y2="560"/><circle cy="500" r="20"/><path/></g>';
+const fill={t1:'var(--t1)',t2:'var(--t2)',t3:'var(--t3)',s:'var(--slab)'};
+const cut=()=>{const x=60+$('cut').value/100*740;$('cl1').setAttribute('width',x);$('cr1').setAttribute('x',x);$('cr1').setAttribute('width',860-x);
+ const c=svg.querySelector('.cut');c.querySelector('line').setAttribute('x1',x);c.querySelector('line').setAttribute('x2',x);c.querySelector('circle').setAttribute('cx',x);c.querySelector('path').setAttribute('d',`M${x-5} 493l-7 7 7 7M${x+5} 493l7 7-7 7`)};
+const draw=()=>{W=+$('span').value;const d=+$('pitch').value,p=d*Math.PI/180;
+ /* fit: measure at full scale, shrink if the house is taller than the picture, then centre */
+ let lo,hi;const fit=()=>{ox=430-K*(L*ca+W*sa)/2;oy=0;lo=1e9;hi=-1e9;frame(p).forEach(f=>f[0].split(' ').forEach(q=>{const y=+q.split(',')[1];lo=Math.min(lo,y);hi=Math.max(hi,y)}))};
+ K=66;fit();if(hi-lo>540){K*=540/(hi-lo);fit()}
+ oy=280-(lo+hi)/2;const f=frame(p);
+ svg.querySelector('.dr').innerHTML=f.map(q=>`<polygon points="${q[0]}"/>`).join('');
+ svg.querySelector('.bu').innerHTML=f.map(q=>`<polygon points="${q[0]}" style="fill:${fill[q[1]]}"/>`).join('');
+ const n=2*(Math.round((L-B)/.6)+1),len=(W/2-RB/2+EV)/Math.cos(p);
+ $('so').textContent=W.toFixed(1)+' m';$('po').textContent=d+'°';
+ $('res').textContent=`${n} rafters at ${len.toFixed(2)} m`};
+$('cut').addEventListener('input',cut);$('span').addEventListener('input',draw);$('pitch').addEventListener('input',draw);
+const drag=e=>{const r=svg.getBoundingClientRect(),k=Math.min(r.width/860,r.height/560),x=(e.clientX-r.left-(r.width-860*k)/2)/k;$('cut').value=(x-60)/7.4;cut()};
+svg.addEventListener('pointerdown',e=>{svg.setPointerCapture(e.pointerId);drag(e)});
+svg.addEventListener('pointermove',e=>{if(e.buttons)drag(e)});
+draw();cut();
+}
 </script>
-
 </body>
 </html>
