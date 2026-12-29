@@ -112,14 +112,13 @@ p{margin:0}a{color:inherit;text-underline-offset:4px}
 <style>
 .tg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 28px;margin-top:40px}
 .tg article{display:flex;flex-direction:column;gap:10px;border-top:2px solid var(--ink);padding-top:14px}
-.tg article:first-child{grid-column:span 2}
 .tg svg{width:100%;height:120px;fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round}
 .tg svg .a{stroke:var(--acc)}.tg svg .f{fill:var(--t2)}
 .tg p{color:var(--mut);font-size:16px}
 .tg .lk{margin-top:auto;display:flex;gap:18px}
 .tg .lk a{min-height:44px;display:inline-flex;align-items:center;font-weight:600}
 .tg .lk a+a{font-weight:400}
-@media(max-width:1000px){.tg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1000px){.tg{grid-template-columns:repeat(2,minmax(0,1fr))}.tg article:first-child{grid-column:span 2}}
 @media(max-width:520px){.tg{grid-template-columns:minmax(0,1fr)}.tg article:first-child{grid-column:auto}}
 </style>
 <section class="band" id="tools"><div class="in"><h2>Tools I built</h2><div class="tg" id="tg"></div></div></section>
@@ -170,7 +169,8 @@ const T=[
 ['Rafter Load Visualiser','See where the weight goes as you change a shed or gable roof, and what stops the walls spreading.',pg+'rafter-load-visualiser/',gh+'rafter-load-visualiser','0 0 200 120','<path class="f" d="m14 82 172-60v12L14 94z"/><path d="M36 88v26M164 42v72"/><path class="a" d="M50 14v44m-6-8 6 8 6-8M95 4v38m-6-8 6 8 6-8M140 0v26m-6-8 6 8 6-8"/>'],
 ['Panelr','Stagger layouts for flooring, cladding, tiles and panels. Plan the pattern and the offcuts before you cut.',pg+'panelr/',gh+'panelr','0 0 200 120','<path class="f" d="M74 36h74v22H74z"/><path d="M14 14h172v88H14zM14 36h172M14 58h172M14 80h172M98 14v22M74 36v22M148 36v22M50 58v22M124 58v22M98 80v22"/>'],
 ['Concrete Tools','Mix cement, water and stone and watch the strength change, then check if your timber form can hold the pour.',pg+'concrete-tools/',gh+'concrete-tools','0 0 200 120','<path class="f" d="M14 104h172v8H14z"/><path d="M20 30h66v74H20zM116 104l16-74h28l16 74z"/><path d="M34 44l14-4 7 12-11 9-12-6zM62 60l13 3-2 14-13 3-7-10zM32 76l13-3 6 11-9 9-12-5zM66 38l9 2-1 8-9 1z"/><path class="a" d="M146 2v22m-7-9 7 9 7-9"/>'],
-['Moving Load Explorer','Drag a truck or train across six types of bridge and watch moment, shear and influence lines change, then check a steel beam.',pg+'moving-load-explorer/',gh+'moving-load-explorer','0 0 200 120','<path class="f" d="M10 50h180v9H10z"/><path d="M14 108q86-98 172 0M44 59v21M72 59v5M128 59v5M156 59v21"/><path class="a" d="M62 8v36m-7-9 7 9 7-9M88 8v36m-7-9 7 9 7-9"/>']];
+['Moving Load Explorer','Drag a truck or train across six types of bridge and watch moment, shear and influence lines change, then check a steel beam.',pg+'moving-load-explorer/',gh+'moving-load-explorer','0 0 200 120','<path class="f" d="M10 50h180v9H10z"/><path d="M14 108q86-98 172 0M44 59v21M72 59v5M128 59v5M156 59v21"/><path class="a" d="M62 8v36m-7-9 7 9 7-9M88 8v36m-7-9 7 9 7-9"/>'],
+['Bridge Inspection Trainer','Practise inspecting a 3D bridge. Learn the parts in Finnish, English and Swedish, then rate the damage and compare your answer.',pg+'bridge-inspection-trainer/',gh+'bridge-inspection-trainer','0 0 200 120','<path class="f" d="M10 34h180v10H10z"/><path d="M10 14h180M10 34V14M46 34V14M82 34V14M118 34V14M154 34V14M190 34V14M14 44v66h22V56h14V44M186 44v66h-22V56h-14V44M92 44v66M108 44v66M84 44h32"/><path class="a" d="M114 78a17 17 0 1 0-34 0 17 17 0 1 0 34 0M109 90l19 19M93 68l6 7-5 5 5 8"/>']];
 $('tg').innerHTML=T.map(t=>`<article><svg viewBox="${t[4]}" aria-hidden="true">${t[5]}</svg><h3>${t[0]}</h3><p>${t[1]}</p><div class="lk">${t[2]?`<a href="${t[2]}">Open tool</a>`:''}${t[3]?`<a href="${t[3]}">Source</a>`:''}</div></article>`).join('');
 /* Path */
 const P=[
